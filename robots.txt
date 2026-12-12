@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://minjuuuun.github.io/travel-data-budget/sitemap.xml
