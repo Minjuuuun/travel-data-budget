@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Travel Data Budget Calculator — how much mobile data do I need?</title>
+<meta name="description" content="Estimate how many GB of mobile data your trip needs from days abroad, maps, social, video and video-call usage and your Wi-Fi share. Runs locally; nothing is sent anywhere.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Travel Data Budget Calculator</h1>
+  <p class="sub">How much mobile data do you need abroad? Everything is calculated in your browser.</p>
+
+  <form id="form" class="form" onsubmit="return false">
+    <div class="row">
+      <label>Trip length (days) <input id="days" type="number" min="1" max="365" value="7"></label>
+      <label>Time on Wi-Fi <output id="wifiOut">50%</output>
+        <input id="wifi" type="range" min="0" max="100" step="5" value="50"></label>
+    </div>
+    <table>
+      <thead><tr><th>Activity</th><th>Minutes / day</th><th>MB per minute</th></tr></thead>
+      <tbody id="items"></tbody>
+    </table>
+    <p class="note">MB-per-minute rates are typical estimates. Replace them with numbers measured on your own phone (Settings → Cellular / Data usage).</p>
+  </form>
+  <p id="msg" class="msg" role="status" aria-live="polite"></p>
+
+  <section id="result" aria-live="polite">
+    <div class="cards">
+      <div class="card"><span>Minimum</span><b id="rMin"></b></div>
+      <div class="card main"><span>Recommended</span><b id="rRec"></b></div>
+      <div class="card"><span>Safe buffer</span><b id="rBuf"></b></div>
+    </div>
+    <p id="plan" class="plan"></p>
+    <table>
+      <thead><tr><th>Activity</th><th>Total on cellular</th><th>Share</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <button id="csv" type="button">Save CSV</button>
+  </section>
+
+  <aside class="slot" data-slot="airalo">
+    <strong>Need data abroad?</strong>
+    <span>Check eSIM plans for your destination at <a href="https://www.airalo.com/" rel="sponsored noopener" target="_blank">Airalo</a>. Confirm your phone supports eSIM first.</span>
+    <small>Affiliate link placeholder — replace with your approved tracking URL. We may earn a commission.</small>
+  </aside>
+</main>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
